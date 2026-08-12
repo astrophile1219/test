@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: money-manager-backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/money_manager_db
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update          # use 'validate' in real prod + Flyway/Liquibase for migrations
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false          # IMPORTANT: prevents lazy-loading issues leaking into web layer
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-to-a-long-random-base64-secret-min-256-bits-for-hs256}
+    access-token-expiration-ms: 900000        # 15 minutes
+    refresh-token-expiration-ms: 604800000    # 7 days
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    in.dipak.money_manager: DEBUG
+    org.springframework.security: INFO
